@@ -1,0 +1,4 @@
+classes checked: 689 | MILP vs DP mismatches: []
+L=4: factorization completeness: 4096 event integers, failures 0
+L=5: factorization completeness: 20480 event integers, failures 0
+L=7: factorization completeness: 458752 event integers, failures 0

@@ -1,0 +1,3 @@
+A. rotation equivariance: mismatches = 0 of 20480 (word,rotation) pairs
+B. independent DFS agrees with DP on q_DP / tight / relaxed for all 21 classes: True
+C. one exact strictly complementary primal-dual pair verified for all 21 classes

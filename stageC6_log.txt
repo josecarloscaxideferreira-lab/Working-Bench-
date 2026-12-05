@@ -1,0 +1,36 @@
+word     q_LP ceil q_DP eps tight relax              c_min u_min
+113113      7    7    8   1  None     9                  3     1
+117117      7    7    7   0     7     7                  -     0
+119119      7    7    8   1  None     8                  3     0
+133133   15/2    8    8   0     8     8                  -     0
+137137      9    9    9   0     9     9                  -     0
+139139      8    8    8   0     8     8                  -     0
+173173   15/2    8    9   1  None    10                  3     1
+177177   15/2    8    9   1     9     9                  9     0
+179179   15/2    8    9   1  None    10                  3     1
+193193      7    7    8   1     8     8                  8     0
+197197   15/2    8    8   0     8     8                  -     0
+199199   15/2    8    8   0     8     8                  -     0
+333333      2    2    2   0     2     2                  -     0
+337337      8    8    8   0     8     8                  -     0
+339339      4    4    4   0     4     4                  -     0
+377377   15/2    8    8   0     8     8                  -     0
+379379      7    7    9   2     9     9  8 (N=7), 14 (N=8)     0
+397397      7    7    7   0     7     7                  -     0
+399399      4    4    4   0     4     4                  -     0
+779779   13/2    7    7   0     7     7                  -     0
+799799   15/2    8    9   1  None    10                  4     1
+113113 N=7: core ['3:9', '4:3', '5:7']  needs overlap on ['3:9', '4:3', '5:7']  capacity of []  size-independent=True  => odd/overlap
+119119 N=7: core ['2:3', '4:3', '4:9']  needs overlap on ['1:3', '1:9']  capacity of [7, 11]  size-independent=True  => capacity+overlap
+173173 N=8: core ['4:1', '5:1', '5:9']  needs overlap on ['2:1', '2:9']  capacity of [7, 13]  size-independent=True  => capacity+overlap
+177177 N=8: core ['3:3', '3:7', '3:9', '4:1', '4:3', '4:9', '5:1', '5:3', '5:9']  needs overlap on ['1:3', '2:9']  capacity of [11]  size-independent=False  => counting
+179179 N=8: core ['3:9', '5:1', '5:3']  needs overlap on ['0:9', '2:3']  capacity of [7, 13]  size-independent=True  => capacity+overlap
+193193 N=7: core ['3:3', '3:7', '3:9', '4:1', '4:7', '5:1', '5:7', '5:9']  needs overlap on ['2:7', '2:9']  capacity of [7, 13]  size-independent=False  => counting
+379379 N=7: core ['3:7', '3:9', '4:1', '4:3', '4:9', '5:1', '5:3', '5:7']  needs overlap on ['1:3', '1:9', '2:1', '2:3']  capacity of [7, 13]  size-independent=False  => counting
+379379 N=8: core ['0:9', '1:3', '1:9', '2:1', '2:3', '3:1', '3:7', '3:9', '4:1', '4:3', '4:9', '5:1', '5:3', '5:7']  needs overlap on []  capacity of [7, 13]  size-independent=False  => counting
+799799 N=8: core ['2:7', '3:1', '4:1', '4:3']  needs overlap on ['1:1', '1:3', '5:7']  capacity of [7, 11]  size-independent=True  => capacity+overlap
+BRANCH 379379 N=8 core events 14
+BRANCH neither: max core events covered by 8 masks = 13 (need 14)
+BRANCH prime-7 only: max core events covered by 8 masks = 12 (need 14)
+BRANCH prime-13 only: max core events covered by 8 masks = 13 (need 14)
+BRANCH both: max core events covered by 8 masks = 13 (need 14)

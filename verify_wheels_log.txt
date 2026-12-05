@@ -1,0 +1,3 @@
+689 wheels verified from the definition.
+q_DP certified EXACTLY by (exact LP certificate) + (verified wheel): 681 classes
+remaining classes (q_DP > ceil(q_LP)): 8 -> [('113113', '7', 8), ('119119', '7', 8), ('173173', '15/2', 9), ('177177', '15/2', 9), ('179179', '15/2', 9), ('193193', '7', 8), ('379379', '7', 9), ('799799', '15/2', 9)]

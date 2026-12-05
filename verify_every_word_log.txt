@@ -1,0 +1,1 @@
+PASS: every word has an exact certificate: 4049 LP-feasible (<=2 positive penalties; by size {0: 3027, 1: 950, 2: 72} ), 47 LP-infeasible (Farkas)

@@ -1,0 +1,17 @@
+OK 111793 s_min=2, unique attaining pair 11,13
+OK 113113 s_min=2, unique attaining pair 11,13
+OK 117993 s_min=2, unique attaining pair 13,37
+OK 119933 s_min=2, unique attaining pair 11,13
+OK 133397 s_min=2, unique attaining pair 7,11
+OK 139777 s_min=2, unique attaining pair 7,11
+OK 173719 s_min=2, unique attaining pair 7,13
+OK 177177 s_min=2, unique attaining pair 7,11
+OK 179993 s_min=2, unique attaining pair 11,13
+OK 193193 s_min=2, unique attaining pair 7,13
+OK 193739 s_min=2, unique attaining pair 7,13
+OK 197379 s_min=2, unique attaining pair 7,13
+OK 377377 s_min=2, unique attaining pair 7,11
+OK 379379 s_min=2, unique attaining pair 7,13
+OK 779779 s_min=2, unique attaining pair 7,11
+pair distribution: {'11,13': 4, '13,37': 1, '7,11': 5, '7,13': 5}
+ALL 15 VERIFIED EXACTLY
