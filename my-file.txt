@@ -1,0 +1,559 @@
+I'll start by looking at the repository. If I can clone it, I can audit your repo's claims directly instead of only my own reproduction.
+
+I audited the two documents against my own verified computations, closed most of the items they list as missing, and extended the study to lengths 4, 5 and 7. Several new files are not yet in the downloadable archive, and a couple of checks did not finish before the tool limit.
+
+The repository
+
+Every file in New-Working-Bench is byte-identical to what I produced earlier. The repo is this conversation's archive, so nothing was altered. I checked it out cleanly and ran its verifiers from that checkout:
+
+verify_all, verify_every_word, verify_lower_bounds, verify_stageC2 and verify_stageC3 all pass, with the same results as the stored logs.
+ordinary_check and the other new scripts were not part of that checkout run.
+Errors and gaps in the two documents
+A garbled definition. Document 1 writes q_LP as "Q(∅ with all prime capacities imposed)". With its own definition, q_LP = Q(T) for T = all five exceptional primes. Q(∅) is the capacity-free value.
+113113. The document leaves its minimum pair open ("{7,11} or {11,13}"). It is {11,13}, and Q({7,11}) < 7.
+Priority 1 (mask completeness) is mostly addressed now:
+Exceptional masks match direct residue enumeration on every word at every length tested.
+Ordinary masks match direct simulation for all primes below 300,000, and every generated mask is reproduced by simulation. Larger primes follow from a one-line algebraic argument plus the factorization check below.
+All 98,304 event integers at L = 6 are fully and correctly factored.
+The mask systems are rotation-equivariant at L = 4, 5, 6 and 7.
+A bug in my own checker. ordinary_check.py compared x with e instead of e mod p. It only matters when p = 7 is an ordinary prime. That does not occur at L = 6, because 7 divides R₆, so the L = 6 result stands. It matters at L = 4 and 5, where I fixed it and reran it successfully.
+Items the documents list as missing
+Singleton audit. For all 15 classes with s_min = 2, I produced exact certificates for all 16 supports of size ≤ 2, using all five exceptional primes.
+Every singleton and the empty support is strictly below q_LP.
+Exactly one pair attains q_LP in each class.
+The distribution is {7,11} ×5, {7,13} ×5, {11,13} ×4 and {13,37} ×1, as the document reported.
+This covers 113113 and the {13} case for 177177. A separate verifier needing no solver confirms it.
+Specific numbers.
+The restricted values for 117993 (11, 14, 14, 16) and the singleton values for 111793 (10, 10, 10, 11, 10) match.
+All seven locally infeasible classes have the claimed uncovered event.
+The 11 extra classes are consistent with my 47 infeasible words: the four coverable ones have 5 words and the seven locally infeasible ones have 6 words each (5 + 42 = 47).
+Portable infeasibility certificates for the four locally coverable classes already exist as exact Farkas certificates, which are stronger than integer infeasibility. The clean run re-verifies them.
+Explicit wheels. For all 689 feasible classes I built an integer wheel from the optimal cover (modulus plus x₀ by CRT). I verified it from the definition: the endpoint condition holds, selected endings are intercepted by no prime of the wheel, and every rejected ending is intercepted. The largest modulus has 292 bits, and each wheel's size equals the census q_DP. This checks the upper bounds without using any mask data.
+The 193193 and 379379 coverage tables. The maximum-coverage values match in every branch. The document's counts of optimal selections (84, 44, 204, 128) do not reproduce under either convention I tried. They feed into no bound.
+Extended scope
+
+I ran the same pipeline at other lengths. Class statuses, s_min and integrality gaps come from exact certificates at L = 4 and L = 5, and from an exhaustive DP at L = 4 and L = 5. At L = 7 the integer optima are solver-reported, but every wheel is verified from the definition.
+
+L	Words	Rotation classes	Locally infeasible (words)	LP-infeasible but locally coverable (words)	Feasible (words)	max s_min	Gaps
+4	256	70	16	5	235	1	none
+5	1,024	208	10	3	1,011	1	none
+6	4,096	700	42	5	4,049	2	15 of 689 classes
+7	16,384	2,344	35	3	16,346	0	1 class
+L = 4 independent confirmation. My L = 4 classification (16 locally infeasible words, 5 locally coverable but infeasible, 235 feasible) matches your earlier independent length-4 result exactly.
+L = 7. s_min = 0 in all 2,336 feasible classes. The single gap class is 3377937 (q_LP = 35/2, q_DP = 18). I cross-checked the L = 7 integer optima with the exhaustive DP on 16 classes, including that one, with no mismatches.
+Observation, not a theorem. s_min = 2 appears only at L = 6. The exceptional primes by length are {3,11,101}, {3,41,271}, {3,7,11,13,37} and {3,239,4649}. L = 6 is the only one with several small exceptional primes, which may be why.
+What is not finished
+Files not yet delivered. gen_pairs.py, verify_pairs.py, pair_certificates.json, wheel_semantic.py, explicit_wheels.json, the generalised census scripts and the L = 4, 5 and 7 census files exist in my working directory. I did not copy them into the output folder or present them, and I did not write a consolidated report file. I need another turn to package them.
+Unfinished or unrun checks.
+The L = 7 ordinary-mask completeness check died before finishing.
+The factorization check ran only at L = 6, not at L = 4, 5 or 7.
+verify_pairs.py was not part of the clean-checkout run.
+q_DP lower bounds for all 689 classes rest on my DP alone. I cross-checked it against two other solvers only on the 21 period-three classes and a few others. The wheels prove the upper bounds for all 689.
+No verifier recomputes the census distributions (511 / 163 / 15 and the gap histogram) from the stored records. Those counts come from my pipeline.
+The model itself. I took the problem definition (alphabet {1,3,7,9}, primes 2 and 5 excluded, 3 treated mod 3 only) as given. The L = 4 match supports consistency with your earlier framework, but it does not independently validate the definition.
+
+If you send one more message, the most useful next step is packaging all of the above into wheel_archive.zip with a single audit report.
+
+Continue
+
+I'll finish the unfinished checks one at a time (to avoid the memory problem), then package everything.
+
+Continue
+
+The brace-expansion limitation bit me again: the general_L folder is missing its scripts. Fixing that and rebuilding the archive.
+
+All the checks I said were unfinished now pass, and everything is packaged. The archive is wheel_archive_v2.zip (80 files), with the full write-up in AUDIT_REPORT.md.
+
+Checks that finished this round
+
+Ordinary-mask completeness at L = 7. All 16,384 words pass. 577,856 generated masks are reproduced by direct simulation, with primes up to about 5×10⁷. The earlier failure was a slow inner loop, not memory; I vectorised it.
+Factorization completeness at L = 4, 5 and 7: 0 failures. At L = 7 that covers 458,752 event integers.
+Second integer solver. An independent MILP agrees with the exhaustive DP on the integer optimum for all 689 feasible classes, with no mismatches.
+Census verifier. verify_census.py recomputes every headline number from the stored exact data and confirms it:
+700 classes = 689 feasible + 11 infeasible (47 words);
+s_min counts of 3027 / 950 / 72 over words and 511 / 163 / 15 over classes;
+gap histogram 674 / 7 / 3 / 4 / 1.
+Pair audit. verify_pairs.py runs clean and reproduces the pair distribution, with a unique attaining pair for each of the 15 classes.
+
+Where this leaves the documents' missing list
+Items 1 to 5 from the first document are closed. That covers 113113, the singleton audit for all 15 classes (including 177177 and prime 13), the restricted certificates, and the portable infeasibility certificates (exact Farkas certificates). Item 6 is closed for the s_min and gap distributions, and item 7, the recomputation of the counts from stored records, is now verify_census.py.
+
+The integer lower bound q_DP is the one claim that still has no short certificate. For 689 classes it rests on an exhaustive DP cross-checked by an independent MILP; I haven't built a portable certificate for it.
+
+Caveats
+
+The problem definition itself is taken as given: the alphabet {1,3,7,9}, primes 2 and 5 excluded, exceptional primes handled mod p. The L = 4 match with your earlier framework supports consistency, not independence.
+At L = 7 the integer optima are solver-reported. A DP spot-check on 16 classes, including the one gap class, agrees. The wheels themselves are verified exactly from the definition.
+The patterns in the report are observations on the classes I ran, not theorems. That includes "s_min = 0 implies zero gap" and "s_min = 2 only at L = 6".
+The clean-checkout run covered the older verifiers only. The new scripts were run in my working directory, not from a fresh clone.
+
+I did not push anything to your GitHub repository, since I have no way to write to it. The archive is the thing to commit.
+
+If you want one more step, the highest-value one is a short human-checkable certificate for q_DP. For the 7 of the 8 beyond-ceiling classes this already exists in the Stage C reports. The 21 remaining classes, where q_DP equals the LP ceiling, are covered by the explicit wheels plus the LP bound.
+
+Proceed with the work
+
+The next step is to tighten what is actually certified, since I may have undersold it. Whenever q_DP equals ⌈q_LP⌉, the exact LP certificate gives the lower bound and a verified wheel gives the upper bound, with no DP, solver or search involved. I'll build a standalone verifier that takes only (word, primes, modulus, x₀) and checks the definition directly. It will then report exactly which classes are fully certified this way.
+
+I tightened what is certified, and I found and corrected an overstated claim of mine. AUDIT_REPORT.md and wheel_archive_v2.zip are updated, and the zip now has 84 files.
+
+681 of the 689 integer optima are now exactly certified by a short argument. verify_wheels.py takes only a word, a list of primes, a modulus and x₀, and checks the definition directly. It uses no masks, LP, DP or solver.
+
+All 689 wheels pass: the endpoint condition holds, selected endings are never intercepted, and rejected endings always are.
+When the wheel size equals ⌈q_LP⌉, the exact LP certificate gives q_DP ≥ ⌈q_LP⌉ and the wheel gives q_DP ≤ its size. That settles q_DP for 681 classes.
+This corrects my earlier statement that all 689 lower bounds rested on search. Only the 8 beyond-ceiling classes (113113, 119119, 173173, 177177, 179179, 193193, 379379, 799799) do. Their lower bounds are the Stage C arguments, confirmed by the DP and MILP.
+
+A claim I made earlier was false.
+
+I had said "s_min = 0 implies q_DP = q_LP." Class 3377937 at L = 7 has s_min = 0, q_LP = 35/2 and q_DP = 18. A fractional LP value forces a gap on its own.
+What holds in every class tested is the corrected statement: s_min = 0 implies q_DP = ⌈q_LP⌉. That is 57 + 200 + 511 + 2,336 classes at L = 4, 5, 6 and 7.
+I fixed the report line. It is still an observation, not a theorem.
+
+New structural facts (structural_stats_log.txt)
+
+The proven bound s_min ≤ (number of non-dominated exceptional primes) has zero violations at all four lengths. That checks the data and the domination argument against each other.
+Gaps beyond the LP ceiling occur only at L = 6, in 8 classes. All 8 are period-three words and all have s_min ≥ 1.
+s_min = 2 occurs only at L = 6.
+Why these appear only at L = 6 is not explained. Period-three words have 1001 = 7·11·13 dividing B, but most s_min ≥ 1 classes at L = 6 are not period-three, so that cannot be the whole story.
+
+Still open
+
+A short human-checkable proof of q_DP for the 8 beyond-ceiling classes. 7 have compact arguments, and 379379 at N = 8 is a finite branch computation.
+The problem definition itself is still taken as given.
+L = 7 integer optima are solver-reported, with a DP spot-check on 16 classes. The L = 7 wheels are exact, and every L = 7 optimum happens to equal ⌈q_LP⌉, so there the exact LP bound and verified wheel settle it as well.
+
+If you want to keep going, the open question that looks most tractable is why beyond-ceiling gaps arise only at L = 6. The data to attack it is already there: the 8 classes, their cores, and the zero cases at L = 4, 5 and 7.
+
+Proceed
+
+I'll attack the open question directly: what distinguishes the 8 classes with ε > 0 from the other classes that also have s_min ≥ 1 (170 at L = 6, plus 8 at L = 4 and 5, all with ε = 0)? I'll compute mask-level features for every feasible class and look for anything that separates them.
+
+I tried to explain why beyond-ceiling gaps (q_DP > ⌈q_LP⌉) occur only at L = 6, and the answer is that I can't yet. The hypothesis failed an out-of-sample test at L = 8, and two other claims of mine failed along the way.
+
+What the L = 6 data showed
+I compared the 8 classes with ε = q_DP − ⌈q_LP⌉ > 0 against the 170 others with s_min ≥ 1.
+
+The 8 classes have few ordinary masks (7 to 11, versus mostly 20 to 30) and 4 to 7 exceptional masks of size 3 or more.
+A combined rule (≤ 11 ordinary masks and ≥ 4 large exceptional masks) catches all 8 but also flags 4 classes with ε = 0.
+The L = 4 and 5 classes with s_min ≥ 1 all have low exceptional share and few large masks, consistent with the rule.
+Only 8 positives were available and I chose the rule after seeing them, so this was descriptive at best.
+
+The out-of-sample test at L = 8
+The analogue of period-three words at L = 8 is abcdabcd, where 10⁴ + 1 = 73·137 divides B. If the pattern were structural, gaps should appear there.
+
+I ran all 70 half-periodic classes and 250 random other classes. The LP certificates and s_min values are exact. The integer optima come from MILP, with every wheel verified from the definition.
+ε = 0 in all 319 classes. The L = 8 half-periodic words have an even larger exceptional share than the L = 6 ones, so the rule predicted gaps that did not occur.
+The rule failed out of sample on 11111111 and 99999999. I'd now treat it as having no predictive value.
+
+Two claims I made earlier that are now false
+
+"s_min ≤ 2 for every feasible word" and "s_min = 2 only at L = 6" do not hold at L = 8. The all-ones word 11111111 has s_min = 3, with q_LP = 47/8 and q_DP = 6. All 2-subsets are exactly certified below q_LP.
+Both statements were specific to L ≤ 7. I corrected them in AUDIT_REPORT.md.
+
+What still stands
+
+ε > 0 appeared only at L = 6. That holds exhaustively at L = 4, 5 and 7, and in the L = 8 sample.
+The L = 8 sample covers 320 of about 8,200 classes. The unsampled ones could still contain gaps.
+Why L = 6 produces these gaps remains unexplained, so I'd treat all of this as observation rather than theory.
+
+The report and wheel_archive_v2.zip (90 files) contain the new scripts, and census_L8_test.json is attached separately.
+
+If you want to continue, a full L = 8 census is feasible at the cost of a couple of hours of compute. It would settle whether ε > 0 occurs at L = 8, and whether s_min = 3 is a one-off or a family.
+
+Continue
+
+The earlier L = 8 run took only a few seconds for 320 classes, so a full census of all L = 8 classes is cheap. I'll run it.
+
+The full L = 8 census is done: all 8,230 classes, with no integer-infeasible class and every certificate exact. I'll compute ε and the structural checks, and see which classes have s_min ≥ 2.
+
+The full L = 8 census is done: 8,230 rotation classes, all certificates exact. It settles the question I left open, and AUDIT_REPORT.md and wheel_archive_v2.zip (92 files) are updated.
+
+Results at L = 8
+
+Status. 8,223 classes are LP-feasible, 5 are locally infeasible and 2 are LP-infeasible but locally coverable. In words that is 65,487 / 40 / 9. No feasible class is integer-infeasible.
+No gaps beyond the ceiling. ε = q_DP − ⌈q_LP⌉ is 0 in all 8,223 feasible classes. So ε > 0 occurs exhaustively only at L = 6, across L = 4, 5, 6, 7 and 8.
+s_min distribution. Over classes it is 7,461 / 754 / 7 / 1 for s_min = 0 / 1 / 2 / 3. The single s_min = 3 class is 11111111, with q_LP = 47/8, q_DP = 6 and found support {11, 73, 101}.
+Every optimum is fully certified. Since q_DP = ⌈q_LP⌉ throughout, the exact LP lower bound plus the wheel verified from the definition settle each one. The MILP is not needed for any L = 8 conclusion.
+Sanity checks hold. s_min ≤ (number of non-dominated exceptional primes) has zero violations, and s_min = 0 ⇒ ε = 0 holds in all 7,461 such classes.
+
+One regularity at L = 8
+All eight classes with s_min ≥ 2 have found supports containing prime 11: {11,101} ×5, {11,73}, {11,137} and the triple. I did not check at L = 8 that these supports are unique, as I did exactly for the 15 L = 6 classes. So I'd treat "always contains 11" as an observation about the supports I found, not a result.
+
+Where the project stands
+
+Length-by-length picture. The maximum s_min is 1 at L = 4, 5, 0 at L = 7, 2 at L = 6 and 3 at L = 8. Beyond-ceiling gaps occur only at L = 6, in 8 classes.
+Fully certified without search. q_DP is certified exactly by a short argument (exact LP bound plus verified wheel) for 681 of 689 classes at L = 6, and for every class at L = 4, 5, 7 and 8.
+No explanation yet. I don't have a structural reason why s_min and the beyond-ceiling gaps behave this way across lengths. The L = 8 result also removes the L = 6 feature rule, which already failed out of sample.
+
+Still open
+
+Short human-checkable lower bounds for the 8 beyond-ceiling L = 6 classes (7 have compact arguments, and 379379 at N = 8 is a finite branch computation).
+Uniqueness audits for the L = 8 minimum supports.
+The problem definition itself, which I have taken as given throughout.
+
+The natural next experiment would be L = 9 and L = 10, to see whether 3 or more exceptional primes in s_min keep appearing, or whether L = 8 is a one-off like L = 6. L = 10 has 4^10 ≈ 1M words, so I would only run it on a sample, and I'd label it that way.
+
+Continue
+
+I'll run the L = 9 census next: 262,144 words, 29,144 rotation classes, 27 events, and exceptional primes {3, 37, 333667}. It is a bigger job, so it runs in the background and I'll check the rate first.
+
+Both slices are done: all 262,144 words are accounted for (262,087 feasible + 54 locally infeasible + 3 LP-infeasible). I'll merge them, compute ε directly, and run the structural sanity checks.
+
+At L = 9, s_min is at most 1. All 811 classes with s_min = 1 use the same single exceptional prime 37, and ε = 0 everywhere. One more sanity check: the proven non-dominated-primes bound at L = 9.
+
+Continue
+
+All eight L = 8 classes are audited: every support below the minimum size is exactly certified below q_LP, and the minimum support is unique in each. I'll record that and finish the packaging.
+
+The L = 8 minimum supports are now exactly audited, which closes the uniqueness gap I flagged earlier. AUDIT_REPORT.md and wheel_archive_v2.zip (96 files) are updated, and the log is in gen_pairs_L8_log.txt.
+
+L = 8 minimum supports (all 8 classes with s_min ≥ 2)
+
+For each class, every support smaller than s_min is certified strictly below q_LP, using all five exceptional primes {3, 11, 73, 101, 137}.
+Exactly one support of size s_min attains q_LP in each class, so each minimum support is unique:
+Class	q_LP	s_min	Unique minimum support
+11111111	47/8	3	{11, 73, 101}
+11113333	16	2	{11, 101}
+11777139	16	2	{11, 73}
+17179393	19	2	{11, 101}
+17379197	19	2	{11, 137}
+33737737	19	2	{11, 101}
+77979979	17	2	{11, 101}
+99999999	5	2	{11, 101}
+Every minimum support contains prime 11, but I would not read a rule into that from 8 classes.
+
+Where the project stands
+
+L	Classes	Feasible classes	Max s_min	Beyond-ceiling gaps
+4	70	62	1	none
+5	208	203	1	none
+6	700	689	2	8 classes
+7	2,344	2,336	0	none
+8	8,230	8,223	3	none
+9	29,144	29,135	1	none
+All six censuses are exhaustive, and every LP certificate is exact.
+For L = 4, 5, 7, 8, 9, and for 681 of 689 classes at L = 6, q_DP is settled by the exact LP bound plus a wheel verified from the definition, with no search.
+The exceptional-prime structure varies a lot with L. L = 7 needs none, L = 9 only prime 37, L = 6 up to two small primes, and L = 8 up to three. I don't have a structural explanation for this.
+
+Caveats
+
+The L = 4 to 9 censuses use the problem definition as given. The L = 4 match with your earlier framework supports it but is not independent evidence.
+The L = 6 uniqueness audit covers all 15 classes with s_min = 2, and the L = 8 audit covers all 8 with s_min ≥ 2. For the 754 L = 8 and 811 L = 9 classes with s_min = 1, the lower bound (that empty support falls short) is exact, but I did not audit whether the single prime is unique.
+The 8 beyond-ceiling L = 6 classes still lack a fully short human proof (7 have compact arguments, and 379379 at N = 8 is a finite branch computation).
+
+If you want to continue, the next experiment is L = 10 on a sample, since the full set is about a million words. It would test whether the pattern of exceptional primes keeps changing with L. I'd label it a sample.
+
+Continue
+
+Now the L = 10 sample. L = 10 has 4¹⁰ = 1,048,576 words and exceptional primes {3, 11, 41, 271, 9091}, with 10⁵ + 1 = 11·9091. I'll run all half-periodic classes exhaustively plus a large random sample, in one call, with progress saved periodically.
+
+Confirmed: 191919191919 has q_LP = 7 (exact), s_min = 0, and q_DP = 9, so s_min = 0 does not imply ε = 0. I'll record this round's corrections in the report and archive.
+
+The L = 10 and L = 12 samples reversed several observations I had been stating, and AUDIT_REPORT.md now has a section 7 recording the corrections. The new data and scripts are in wheel_archive_v2.zip (104 files), with the two sample files attached separately.
+
+What the samples show
+These are samples, not full censuses. L = 10 covers all 208 half-periodic classes plus 6,767 random ones, out of about 104,900 classes. L = 12 covers all 700 half-periodic classes plus 3,489 random ones, out of about 350,000. LP certificates and s_min are exact. Integer optima come from MILP with every wheel verified from the definition, and I re-checked the key claims below independently.
+
+L	Sample	Beyond-ceiling gaps (ε > 0)	Integer-infeasible but LP-feasible
+10	half-periodic	49 of 204 classes	1 (9999999999)
+10	random	0 of 6,766	0
+12	half-periodic	9 of 700	3 (1¹², 7¹², 9¹²)
+12	random	2 of 3,489	0
+
+Confirmed independently (exhaustive search, not MILP)
+
+9999999999 has no ordinary masks. None of the 111,104 selections of at most one mask per exceptional prime covers all 30 events, although the LP is feasible. This is the first LP-feasible, integer-infeasible class I've found.
+1¹², 7¹² and 9¹² admit no integer cover. Their L = 6 analogues were LP-infeasible, so the doubled words behave differently.
+ε > 0 holds for the four smallest L = 10 classes, and for 113113113113, 119119119119, 193193193193, 191919191919 and 177777793193 at L = 12.
+The remaining ε > 0 classes, including 173797971793 (q_LP = 26, q_DP = 27), have only the MILP lower bound, so I haven't independently confirmed them. Their wheel upper bounds are exact.
+
+Claims I made earlier that are now false
+
+"ε > 0 occurs only at L = 6." It also occurs at L = 10 and L = 12. It still holds that none occurs at L = 4, 5, 7, 8 or 9, which are exhaustive.
+"s_min = 0 implies ε = 0." The L = 12 class 191919191919 has s_min = 0, q_LP = 7 and q_DP = 9.
+"Gaps occur only in half-periodic words." 177777793193 at L = 12 is not half-periodic and has q_LP = 19, q_DP = 20.
+My L/2-odd prediction. L = 12 has L/2 = 6, which is even, yet its half-periodic words have gaps. L = 8 has none.
+"No feasible class is integer-infeasible." That holds only for L = 4 to 9.
+
+What looks real
+
+All eight L = 6 gap classes reappear at L = 12 as their doubled words (ww), with identical q_LP and q_DP. L = 12 also adds 191919191919 and the non-half-periodic class above.
+L = 12 shares the small exceptional primes 7, 11, 13 and 37 with L = 6, and that is the most plausible common feature. I have not established it.
+s_min = 3 is not unique to L = 8. It appears in the L = 10 and L = 12 samples (1 class and 7 classes).
+
+Caveats
+
+Frequencies in the random samples are not population estimates.
+ε > 0 may exist elsewhere at L = 10 and 12 that I did not sample.
+The problem definition itself is still taken as given.
+
+The next experiment I'd run is a full L = 10 census, which would take about 10 slices of roughly 5 minutes each. It would show whether the L = 10 gaps stay confined to half-periodic words, or whether non-half-periodic ones appear there too, as they do at L = 12.
+
+Proceed
+
+The full L = 10 census is 104,968 rotation classes. I'll run it in slices of about 10,500 (one call each), starting with the first to measure the rate.
+
+Continue
+
+Continue
+
+All ten slices are done. I'll merge them and run the full analysis: status counts, ε, which classes have gaps, and how they relate to half-periodicity and s_min.
+
+The one batch timeout (1173333997) is the class already confirmed by the longer 130-second run, so all 51 ε > 0 classes at L = 10 are independently confirmed. I'll finalize the report.
+
+The full L = 10 census is done and in the report (section 8). It covers all 104,968 rotation classes and 1,048,576 words. The archive wheel_archive_v2.zip now includes the merged census file (about 20 MB uncompressed).
+
+Results at L = 10
+
+Status. 104,950 classes are LP-feasible, 13 are locally infeasible and 5 are LP-infeasible but locally coverable. The word counts are 1,048,432 / 130 / 14.
+s_min. The distribution over feasible classes is 94,097 / 10,644 / 207 / 2 for s_min = 0 / 1 / 2 / 3. The two s_min = 3 classes are 9999999999 and the non-half-periodic 1173199379, with support {11, 41, 271}.
+Integer-infeasible. Only 9999999999, which I verified exhaustively last round.
+Gaps beyond the LP ceiling. 51 classes have ε > 0: 46 with ε = 1 and 5 with ε = 2. All 51 have s_min = 1.
+Independent confirmation. I re-checked all 51 with my branching search, which finds no cover with q_DP − 1 masks, and the exact wheel supplies q_DP. One class needed a longer time limit than the batch run gave it.
+Half-periodic or not. 49 of the 51 are half-periodic, out of 203 feasible half-periodic classes. Two are not: 1173333997 (21 → 22) and 1193119917 (23 → 24). My earlier random sample missed them because the rate is about 2 in 105,000. That is why I call samples descriptive only.
+Other regularities. q_LP can have denominators 2, 3 and 4, in 278, 18 and 6 classes. s_min = 0 ⇒ ε = 0 holds in all 94,097 such classes at L = 10, though it fails at L = 12.
+
+Where this leaves the picture
+
+Gap classes by length. None at L = 4, 5, 7, 8 or 9, all exhaustive. At L = 6, 8 classes. At L = 10, 51 classes. At L = 12, 9 half-periodic classes in my sample plus 2 non-half-periodic ones.
+Half-periodic words dominate. About a quarter of them have a gap at L = 10, but a few non-half-periodic words do too.
+Lengths with gaps. Gaps appear only at L = 6, 10 and 12, not at 4, 5, 7, 8 or 9. I don't have an explanation of which lengths allow them.
+Certification. For those 51 L = 10 classes q_DP is not settled by the LP bound plus a wheel, since the lower bound is above ⌈q_LP⌉. Their lower bounds rest on the exhaustive search, with no short certificate.
+
+Caveats
+
+The L = 12 figures are still samples, not a census.
+The problem definition is still taken as given.
+Full L = 12 would be much larger, about 350,000 classes and a few hundred thousand more factorizations of harder numbers.
+
+The question I'd go after next is whether there is a clean characterisation of the half-periodic gap classes at L = 10 (the 49 of 203). They are a closed, small family with exact data, so it is a good place to test a structural explanation before trying anything on the full census.
+
+Continue
+
+I'll go after a characterisation of the L = 10 half-periodic gap classes. For a half-periodic word (abcde)(abcde), B = 100001·K with K the 5-digit block value and 100001 = 11·9091, so the exceptional primes 11 and 9091 always divide B. The question is whether divisibility of K by 3, 41 or 271 predicts the gaps.
+
+Continue
+
+I extracted obstruction cores for the nine smallest L = 10 gap classes. They have a consistent mechanism, but not one that gives a short proof. The write-up is section 10 of AUDIT_REPORT.md, and the scripts are in wheel_archive_v2.zip.
+
+What the cores show
+
+Classes covered. 1777717777, 7779977799, 1117711177 (two failing levels), 1133311333, 1177311773, 1737917379, 1771917719 and 1993319933.
+Counting obstructions. Every first failing level is a counting obstruction. The core is still coverable with a larger budget, so the failure comes from the mask budget, not from outright conflict.
+Core size. Cores have 11 to 12 events.
+Constraints involved. In each, the capacity of prime 11 is the only capacity involved, plus one or two events that must be covered exactly once.
+Contrast with L = 6. Five of the eight L = 6 gap classes had size-independent cores (odd cycle or capacity plus overlap). None of the nine here does.
+
+The L = 6 size/parity argument does not carry over
+
+At L = 6 the large masks were all exceptional, so capacity and overlap tightly limited them. That made "sizes sum to 18" a short proof.
+At L = 10 large ordinary masks (size 3 or more) also exist. Size counting alone leaves covers of exactly the budget size open. For example, for 7779977799, masks of sizes 4, 5 and 8 plus seven of size 2 make exactly 10 masks, the failing budget.
+So the L = 10 lower bounds rest on the exhaustive search. I found no short human argument.
+
+Caveats
+
+I analysed only nine of the 51 L = 10 gap classes, because of the time limit. The other 42 are not examined, and I can't say whether they share this pattern.
+The cores come from a greedy minimisation. Different orders could give different cores, though the mechanism is the same in all nine.
+The earlier negative result stands. I found no clean characterisation of which half-periodic words have gaps.
+
+Where the structure stands
+The one empirical regularity across all of L = 10 is that every gap class has s_min = 1 with support {11}. That is not general (L = 6 includes support {13}), and I cannot yet say why prime 11 plays this role.
+
+The next step I'd take is to run the same core extraction on the other 42 L = 10 gap classes and on the L = 12 classes. That would show whether capacity-11 counting obstructions are universal at L = 10, or whether other mechanisms appear there too.
+
+Continue
+
+I extended the L = 10 core analysis to 22 of the 51 gap classes. The pattern held, with one useful exception and a structural observation. The results are in section 10b of AUDIT_REPORT.md, and the archive is updated.
+
+What the second batch showed
+
+Counting obstructions with prime-11 capacity are still the rule, with one or two events that must be covered exactly once.
+One class is an exception: 1197911979 (q_LP = 12, q_DP = 13) has a size-independent core of just two events. It needs the capacity of prime 11 plus forced-overlap events 2:3, 3:1 and 6:3. That is the same capacity-plus-overlap type as five of the L = 6 gap classes, so both types occur at L = 10.
+In the counting cases the minimal core usually has exactly N + 1 events, where N is the failing mask budget.
+
+The structure behind those N + 1-event cores
+
+I examined 1179911799 and 1197711977. In both, every allowed mask meets the core in exactly one event, except a single prime-11 exceptional mask, which meets it in three.
+All 30 events are forced exactly once in both.
+This looks like a near-packing structure, but I should not call it a pigeonhole proof. Using the three-event mask would leave N − 1 masks sufficient by count alone, so the exact-once overlap constraints are also needed. I have not derived a short argument.
+
+Caveats
+
+22 of the 51 L = 10 gap classes are analysed. The other 29 were not, so the capacity-11 pattern could still break.
+The cores come from a greedy minimisation, so a different order could give different cores.
+The "single mask meeting the core in three events" structure is verified on two classes only. I haven't checked whether it holds across the batch.
+
+Where this leaves the main questions
+
+Why gaps appear only at certain lengths, and why only in some words, is still not explained.
+At L = 10 the data is consistent with a single mechanism: the capacity of prime 11, combined with exact-once coverage.
+
+The natural next steps are two. First, check the "one mask meeting the core in three events" structure across all 22 analysed classes. Second, run the remaining 29 gap classes, to see whether any L = 10 class breaks the prime-11 pattern.
+
+Continue
+
+All 51 L = 10 gap classes are now analysed, and one structural statement holds without exception. I'll record it.
+
+All 51 L = 10 gap classes are now analysed, and one structural statement holds in every case. The write-up is section 10c of AUDIT_REPORT.md, and wheel_archive_v2.zip is updated (2 MB compressed).
+
+What holds across all 51 classes (56 failing levels)
+
+Counting versus conflict. 54 levels are counting obstructions, where the core is coverable with a larger budget. Two are size-independent capacity-plus-overlap conflicts: 1197911979 with a 2-event core and 1173333997 with a 3-event core.
+Prime 11 only. In all 56 levels, the only capacity in the minimal core is that of prime 11.
+N + 1 cores. 49 counting levels have a minimal core of exactly N + 1 events, where N is the failing mask budget.
+In all 49, the only allowed masks meeting the core in two or more events are exceptional masks of prime 11 (1 to 3 of them, meeting the core in 2 to 5 events).
+Every other allowed mask meets the core in at most one event.
+At most one prime-11 mask can be used, which gives a very specific picture of what the LP exploits.
+Second-level cores. The other 5 counting levels are second failing levels of five classes. Their cores are much larger (N + 5 or N + 6 events), and several ordinary masks also meet them in two or more events.
+
+What this does and does not prove
+
+It is not a pigeonhole argument. If a single prime-11 mask meets the core in t events, counting alone only forces N + 2 − t masks. The exact-once coverage constraints are also needed, and I have not derived a short proof for any counting level.
+A tempting interpretation is that at L = 10 the LP splits the single capacity of prime 11 fractionally in a way no integer cover can imitate. That is a hypothesis consistent with the data, not something I have shown.
+
+Caveats
+
+The cores come from greedy minimisation, so a different order could give different cores. The prime-11 pattern was identical across all 51 anyway.
+This is L = 10 only. L = 12 gap classes (about 11 in my samples) and the L = 6 classes have different features. For example, L = 6 had capacity of other primes and genuine size-independent cores in five of eight classes.
+The earlier negative result stands: I still have no characterisation of which words have gaps.
+
+Where this leaves the project
+
+Certified exactly: the LP optima, s_min, feasibility classification and q_DP wherever q_DP = ⌈q_LP⌉, for every class at L = 4 to 10 (L = 4 to 9 and L = 10 exhaustive).
+Rest on exhaustive search: the 51 L = 10 and the 8 L = 6 gap lower bounds, which I confirmed independently but have no short human proof for.
+Open: why certain lengths and words give gaps, and why prime 11 is the active one at L = 10.
+
+If you want to keep going, the most promising next step is to look for a true proof in the simplest family. The two size-independent classes (1197911979 and 1173333997) have tiny cores, so a hand-checkable proof of their q_DP should be possible, and it would show which constraints a general argument needs.
+
+Continue
+
+The two size-independent L = 10 classes have tiny cores, so a hand-checkable proof of their integer optimum should be possible. I'll extract exactly what the argument needs for 1197911979 (q_LP = 12 → 13): a single exact optimal dual, the masks covering the core events with their slacks, and the conflicts between them.
+
+Two L = 10 gap classes now have complete, solver-free proofs of their exact integer optimum. verify_proof_certs.py checks them, and the proofs are written up in section 11 of AUDIT_REPORT.md.
+
+What is proved
+
+1197911979: q_LP = 12, no integer cover with 12 or fewer masks, and an explicit 13-prime wheel, so q_DP = 13.
+1173333997: q_LP = 21, no integer cover with 21 or fewer masks, and a 22-prime wheel, so q_DP = 22. This class is not half-periodic.
+
+How the verifier works (no SciPy, no LP)
+
+It checks the stored exact dual for feasibility and objective equality with q_LP.
+It recomputes the slacks from the masks. The gap identity then says an N-mask cover can only use masks of slack 0, must cover every event with positive dual weight exactly once, and may use at most one mask per prime.
+It runs an exhaustive case analysis over the core events.
+It verifies the explicit wheel from the definition.
+
+The hand proof for 1197911979
+
+Event 7:3 can only be covered by the tight prime-7 mask {0:3, 1:3, 2:3, 5:3, 6:3, 7:3} or the tight prime-11 mask {3:1, 5:3, 6:9, 7:3, 9:1}. The masks of primes 619 and 9091 have positive slack.
+Event 8:1 can only be covered by the prime-47 mask {1:3, 3:1, 6:3, 8:1} or the prime-11 mask {0:3, 1:9, 2:3, 4:1, 8:1}. The masks of primes 113 and 9091 have positive slack.
+Every pairing fails: prime 7 with 47 overlaps on 1:3 and 6:3; prime 7 with 11 overlaps on 0:3 and 2:3; prime 11 with 47 overlaps on 3:1; prime 11 with prime 11 is blocked by the single capacity.
+
+Where this leaves the gap classes
+
+The 7 size-independent gap classes across L = 6 and L = 10 (five at L = 6, two at L = 10) now have short, checkable proofs.
+The remaining 52 analysed gap classes (3 at L = 6 and 49 at L = 10) are counting obstructions. Their lower bounds rest on exhaustive search, confirmed independently, with no short proof.
+The 49 L = 10 counting cores all share the prime-11 structure from last round, but I haven't found an argument that turns that into a proof.
+
+Caveats
+
+Each certificate's dual is an exact average of the optimal duals found. The proof uses only that one dual, and the verifier checks it directly.
+This covers the two classes whose cores are size-independent. It says nothing about why gaps arise, or about the counting cases.
+The problem definition is still taken as given.
+
+If you want to keep going, the most tractable open target is the counting cores. A proof for one of them, for example 1179911799 with its N + 1 = 13-event core, would need to combine the exact-once constraint with the single prime-11 mask meeting the core in several events. Working that case by hand may show whether a general argument exists.
+
+I proceeded with the grouped-DP replacement, retrieved the current repository records, and ran a fresh differential test against the stored results. ## 1. Result: all 21 Stage C3 records match I tested all 21 records in [`stageC3_records.json`](https://github.com/josecarloscaxideferreira-lab/Wherl
+
+PASTED
+
+This document proposes a grouped DP and a dominance-pruning follow-up. I won't take its numbers on trust: I'll check the algorithm's correctness, reproduce its claims on the 21 records, and benchmark it fairly against my current solver. I'll also check the repository it links to (Wherls), since that is a different name from the one I audited.
+
+I audited the document's proposal by running it. Its correctness claims hold, but its performance claim needs a correction and its dominance-pruning recommendation does nothing. The write-up is section 12 of AUDIT_REPORT.md, and the archive is updated.
+
+The repository it links to
+Wherls is my archive with the general_L files flattened into the top level. Three files differ from my L = 6 working versions, all as expected:
+
+audit_masks.py is the length-general version, which defaults to L = 6.
+ordinary_check.py is the fixed, vectorised version.
+AUDIT_REPORT.md is an earlier version of the report.
+
+What reproduces
+
+Grouped DP is correct. It matches all 63 stored problems (21 records, three variants each), including 58 valid witnesses and 5 detected infeasibilities.
+Wider than claimed. It also matches the census q_DP on all 689 L = 6 classes, with zero mismatches. The document said this was not yet tested.
+Figures. Its quoted numbers reproduce exactly: 5,946 exceptional-choice combinations, largest product 1,680, largest state set 31,360.
+
+What needs correcting
+
+Speed. On those 63 problems it takes 0.3 s against 6.9 s, about 23× faster. Over all 689 unrestricted problems it took 177 s against about 35 s, so about 5× slower there. Most classes have few exceptional masks, so my existing vectorised DP has little to scan.
+Memory. The dictionary DP holds millions of states at L = 8 and L = 10 and was killed on several classes.
+A useful side effect. On the six smallest L = 10 gap classes it ran in 1.5 to 3.4 s each and reproduced the MILP q_DP exactly. That is an independent exact confirmation of those optima, where the bitmask DP is impossible.
+
+Dominance pruning is vacuous
+
+It removed 0 of 1,059 masks across the 63 problems.
+Same-prime exceptional masks are always pairwise disjoint. Each event has a single residue T_{i,e} = A_i + e·10^i mod p, and a mask is the set of events with a given residue.
+I confirmed it on all 689 L = 6 classes (5,249 pairs, 0 overlaps) and on 400 random L = 10 classes (2,108 pairs, 0 overlaps). Ordinary primes have exactly one mask each. So no mask is ever contained in another within a prime, and the exact-once refinement is moot.
+
+Recommendation
+
+Keep the grouped DP as an optional second implementation for cross-validation, with a state cap.
+Don't replace the vectorised DP for the L = 6 census, and skip dominance pruning.
+
+Caveats
+
+The tight and relaxed variants were verified on the 21 records only, not on all 689 classes.
+The L = 10 confirmation covers six classes, not all 51. The other 45 are covered by the earlier exhaustive branching search.
+
+If you want to keep going, the open question is the counting-core proof. The grouped DP now makes it cheap to compute exact minimum covers for restricted instances at L = 10, which could help test a candidate argument.
+
+Proceed
+
+The most valuable remaining target is a human-checkable proof for a counting case. For exact-cover levels (integral q_LP, all events forced), the problem is a small 0/1 system, and the LP bound N is exactly tight, so a proof needs a cutting plane. I'll search for compact zero-half Chvátal–Gomory cuts: each cut is half the sum of a few rows with an integrality condition, and each is checkable by hand. If a few cuts lift the LP bound above N, then ⌈bound⌉ = N + 1 gives a short proof. I'll test on 1179911799 (N = 12).
+
+Continue
+
+Continue
+
+I found short, independently verified proofs for most of the L = 10 counting obstructions. AUDIT_REPORT.md has the new section 13, and the log is verify_cg_certs_log.txt.
+
+Method
+For each class, a cover with N = ⌈q_LP⌉ masks must satisfy the gap identity with every optimal dual. That restricts it to masks of slack at most N − q_LP and forces exact-once coverage of certain events, which gives a small 0/1 system. A search then found zero-half Chvátal–Gomory cuts: each is half the sum of a few rows, rounded up after a parity check. The LP bound after the cuts exceeds N.
+
+Results
+
+All 49 certificates verify with a separate checker that uses no solver. It re-checks each stored dual, the allowed and forced sets, every cut's parity and rounding, the final dual, and an explicit wheel from the definition.
+q_DP is determined exactly for 44 of the 51 L = 10 gap classes (all those with ε = 1). The upper bound comes from the verified wheel. The cuts needed were one in 42 of the 49 first-level problems, and two in the others.
+With the two size-independent classes from last round, 46 of the 51 L = 10 gap classes now have complete short proofs.
+
+What does not close
+
+The five ε = 2 classes (1113311133, 1117711177, 1137711377, 1171711717, 1333313333) get only their first level.
+At the second level the budget is at least 1, so no events are forced and 51 to 56 masks are allowed. The LP value sits below N and the search finds no violated zero-half cut at all. Their q_DP ≥ ⌈q_LP⌉ + 2 still rests on exhaustive search.
+
+L = 6 cross-check
+
+193193 (N = 7) and 177177 (N = 8) are each closed by one cut.
+379379 at N = 7 is closed (the LP goes to 7.5, above 7).
+379379 at N = 8 is not closed: the bound reaches 8.0, not above 8. That is the same budget-1 obstacle.
+The five L = 6 size-independent classes need no cut, since their exact-once system is already LP-infeasible.
+
+Pattern across both lengths
+Every first failing level is either LP-infeasible or closed by one or two zero-half cuts. The levels that resist are the budget-1 second levels.
+
+Caveats
+
+The verifier checks a certificate's internal consistency and the stated gap-identity reduction. It does not re-derive that identity, which is standard weak-duality algebra.
+The L = 6 cross-check ran the method but I did not store those results as certificates.
+The problem definition is still taken as given.
+
+The open target is now narrow. The second-level (budget ≥ 1) obstructions, five at L = 10 and one at L = 6, need a stronger kind of cut, or a different argument, because rank-one zero-half cuts provably cannot lift the LP bound there.
+
+AUDIT REPORT
+Document
+·MD
+Verify cg certs log
+TXT
+Wheel archive v2
+ZIP
