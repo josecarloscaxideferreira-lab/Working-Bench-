@@ -1,0 +1,8 @@
+11111111 q_LP 47/8 s_min 3 | all supports of size < 3 certified below q_LP | attaining supports of size 3 : [(11, 73, 101)]
+11113333 q_LP 16 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 101)]
+11777139 q_LP 16 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 73)]
+17179393 q_LP 19 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 101)]
+17379197 q_LP 19 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 137)]
+33737737 q_LP 19 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 101)]
+77979979 q_LP 17 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 101)]
+99999999 q_LP 5 s_min 2 | all supports of size < 2 certified below q_LP | attaining supports of size 2 : [(11, 101)]

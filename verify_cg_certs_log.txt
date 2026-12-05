@@ -1,0 +1,1 @@
+VERIFIED 49 certificates; q_DP determined exactly for 44; partial (needs a further level): 5 ['1113311133', '1117711177', '1137711377', '1171711717', '1333313333']
