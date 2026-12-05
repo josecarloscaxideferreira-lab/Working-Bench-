@@ -1,0 +1,19 @@
+L=8: 70 half-periodic classes, 250 random other classes; exceptional (3, 11, 73, 101, 137)
+half 0 11111111 lp_feasible 47/8 6 3 0
+half 20 13771377 lp_feasible 10 10 0 0
+half 40 19731973 lp_feasible 11 11 0 1
+half 60 39773977 lp_feasible 11 11 0 1
+other 0 11111133 lp_feasible 18 18 1 1
+other 20 11113373 lp_feasible 20 20 0 1
+other 40 11117333 lp_feasible 16 16 0 2
+other 60 11119179 lp_feasible 20 20 0 2
+other 80 11131173 lp_feasible 23 23 0 2
+other 100 11133393 lp_feasible 22 22 0 3
+other 120 11137977 lp_feasible 21 21 0 3
+other 140 11171137 lp_feasible 22 22 0 3
+other 160 11173717 lp_feasible 21 21 0 4
+other 180 11179333 lp_feasible 20 20 1 4
+other 200 11191713 lp_feasible 19 19 0 4
+other 220 11197113 lp_feasible 20 20 0 5
+other 240 11199773 lp_feasible 22 22 0 5
+DONE
