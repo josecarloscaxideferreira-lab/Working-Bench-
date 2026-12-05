@@ -1,0 +1,59 @@
+
+=== 193193 N=7 budget 0: allowed 15 masks, forced 18/18 events
+sizes (size,prime,kind): [(4, 13, 'E'), (4, 13, 'E'), (4, 7, 'E'), (4, 7, 'E'), (4, 7, 'E'), (2, 4691, 'o'), (2, 1783, 'o'), (2, 619, 'o'), (2, 569, 'o'), (2, 239, 'o'), (2, 71, 'o'), (2, 67, 'o'), (2, 59, 'o'), (2, 11, 'E'), (2, 11, 'E')]
+max total extra size sum(|M|-2)^+ over feasible <=N-families: 2
+  exact cover: sum|M|=18 needs 2N+extra>=18 ; N= 7 gives 2N+extra_max= 16
+
+=== 177177 N=8 budget 1/2: allowed 11 masks, forced 18/18 events
+sizes (size,prime,kind): [(5, 11, 'E'), (5, 11, 'E'), (2, 1627, 'o'), (2, 809, 'o'), (2, 647, 'o'), (2, 619, 'o'), (2, 191, 'o'), (2, 157, 'o'), (2, 23, 'o'), (2, 13, 'E'), (2, 7, 'E')]
+max total extra size sum(|M|-2)^+ over feasible <=N-families: 3
+
+=== 379379 N=7 budget 0: allowed 18 masks, forced 18/18 events
+sizes (size,prime,kind): [(5, 7, 'E'), (5, 7, 'E'), (3, 13, 'E'), (3, 13, 'E'), (3, 13, 'E'), (3, 13, 'E'), (2, 2347, 'o'), (2, 1933, 'o'), (2, 1697, 'o'), (2, 569, 'o'), (2, 467, 'o'), (2, 349, 'o'), (2, 79, 'o'), (2, 53, 'o'), (2, 47, 'o'), (2, 29, 'o'), (2, 17, 'o'), (2, 11, 'E')]
+max total extra size sum(|M|-2)^+ over feasible <=N-families: 3
+  exact cover: sum|M|=18 needs 2N+extra>=18 ; N= 7 gives 2N+extra_max= 17
+
+=== 379379 N=8 budget 1: allowed 22 masks, forced 0/18 events
+sizes (size,prime,kind): [(5, 7, 'E'), (5, 7, 'E'), (3, 13, 'E'), (3, 13, 'E'), (3, 13, 'E'), (3, 13, 'E'), (2, 2347, 'o'), (2, 1933, 'o'), (2, 1697, 'o'), (2, 569, 'o'), (2, 467, 'o'), (2, 349, 'o'), (2, 79, 'o'), (2, 53, 'o'), (2, 47, 'o'), (2, 29, 'o'), (2, 17, 'o'), (2, 11, 'E'), (1, 11, 'E'), (1, 11, 'E'), (1, 11, 'E'), (1, 11, 'E')]
+max total extra size sum(|M|-2)^+ over feasible <=N-families: 4
+
+### 193193, level N=7, budget 0; allowed 15, forced 18/18
+ masks of size >=3: [(7, 'E', 4), (7, 'E', 4), (7, 'E', 4), (13, 'E', 4), (13, 'E', 4)]
+   74 vs 74: SAME PRIME
+   74 vs 74: SAME PRIME
+   74 vs 134: overlap ['4:1']
+   74 vs 134: overlap ['5:9']
+   74 vs 74: SAME PRIME
+   74 vs 134: overlap ['0:3']
+   74 vs 134: overlap ['3:3']
+   74 vs 134: overlap ['2:9']
+   74 vs 134: overlap ['1:1']
+   134 vs 134: SAME PRIME
+
+### 177177, level N=8, budget 1/2; allowed 11, forced 18/18
+ masks of size >=3: [(11, 'E', 5), (11, 'E', 5)]
+   115 vs 115: SAME PRIME
+
+### 379379, level N=7, budget 0; allowed 18, forced 18/18
+ masks of size >=3: [(7, 'E', 5), (7, 'E', 5), (13, 'E', 3), (13, 'E', 3), (13, 'E', 3), (13, 'E', 3)]
+   75 vs 75: SAME PRIME
+   75 vs 133: overlap ['1:9']
+   75 vs 133: overlap ['4:3']
+   75 vs 133: overlap ['5:1']
+   75 vs 133: overlap ['2:3', '0:9']
+   75 vs 133: overlap ['5:3', '3:9']
+   75 vs 133: overlap ['2:1']
+   75 vs 133: overlap ['1:3']
+   75 vs 133: overlap ['4:9']
+   133 vs 133: SAME PRIME
+   133 vs 133: SAME PRIME
+   133 vs 133: SAME PRIME
+   133 vs 133: SAME PRIME
+   133 vs 133: SAME PRIME
+   133 vs 133: SAME PRIME
+
+193193: (sizes of >=3 masks used, #size-2 masks needed) consistent with sum=18: [((), 9), ((4,), 7)]
+
+177177: (sizes of >=3 masks used, #size-2 masks needed) consistent with sum=18: [((), 9)]
+
+379379: (sizes of >=3 masks used, #size-2 masks needed) consistent with sum=18: [((), 9)]

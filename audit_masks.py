@@ -3,10 +3,10 @@ from collections import Counter, defaultdict
 from sympy import factorint
 
 D = (1, 3, 7, 9)
-import os
-L = int(os.environ.get('WL','6'))
+L = 6
 R = 10**L - 1
 EXCEPTIONAL = tuple(p for p in factorint(R))
+assert EXCEPTIONAL == (3, 7, 11, 13, 37)
 
 def word_data(d):
     A = [0]; power = 1; B = 0

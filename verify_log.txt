@@ -1,0 +1,33 @@
+PASS: exceptional direct-recurrence cross-check on all 4096 words (20480 comparisons)
+PASS: domination census {0: 2748, 1: 1158, 2: 123, 3: 58, 4: 8, 5: 1} -> at most two non-dominated primes in 4029 words
+PASS: 27 residual rotation classes (67 words, closed under rotation)
+PASS: exact rational primal-dual certificates on 23 feasible classes (full LP, <=2 positive penalties)
+    117117 q_LP = 7 support [11]
+    119119 q_LP = 7 support [13]
+    131313 q_LP = 6 support []
+    133133 q_LP = 15/2 support [11]
+    139139 q_LP = 8 support []
+    171717 q_LP = 6 support []
+    173173 q_LP = 15/2 support [7]
+    177177 q_LP = 15/2 support [7, 11]
+    179179 q_LP = 15/2 support [7]
+    193193 q_LP = 7 support [7, 13]
+    197197 q_LP = 15/2 support [7]
+    199199 q_LP = 15/2 support [13]
+    333333 q_LP = 2 support []
+    337337 q_LP = 8 support []
+    339339 q_LP = 4 support []
+    373737 q_LP = 6 support []
+    377377 q_LP = 15/2 support [7, 11]
+    393939 q_LP = 3 support []
+    397397 q_LP = 7 support []
+    399399 q_LP = 4 support []
+    779779 q_LP = 13/2 support [7, 11]
+    797979 q_LP = 6 support [7]
+    799799 q_LP = 15/2 support [7]
+   Farkas 111111 gap 1
+   Farkas 191919 gap 1
+   Farkas 777777 gap 1
+   Farkas 999999 gap 1
+PASS: exact rational Farkas certificates on 4 infeasible classes
+ALL STAGES PASSED
