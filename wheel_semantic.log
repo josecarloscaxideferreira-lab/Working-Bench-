@@ -1,0 +1,10 @@
+(2) factorization completeness: 98304 event integers, failures = 0
+0 111113 17
+100 117177 17
+200 131719 17
+300 137993 16
+400 177177 9
+500 193937 15
+600 337999 14
+(1) explicit wheels verified from the definition for 689 rotation classes; largest modulus has 292 bits
+    wheel sizes equal the census q_DP for every class

@@ -1,0 +1,1 @@
+VERIFIED: 700 classes = 689 feasible + 11 infeasible (47 words); s_min words {0: 3027, 1: 950, 2: 72} classes {0: 511, 1: 163, 2: 15} ; gap histogram {'0': 674, '1': 3, '1/2': 7, '3/2': 4, '2': 1}

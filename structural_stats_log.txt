@@ -1,0 +1,20 @@
+L=4 (62 feasible classes): violations of s_min <= #non-dominated primes: 0
+  (#non-dominated exceptional primes, s_min): {(0, 0): 51, (1, 0): 3, (1, 1): 5, (2, 0): 2, (3, 0): 1}
+  (#active exceptional primes, s_min): {(0, 0): 47, (1, 0): 7, (1, 1): 5, (2, 0): 2, (3, 0): 1}
+  (s_min, eps=q_DP-ceil(q_LP)): {(0, 0): 57, (1, 0): 5}
+  s_min=0 classes with q_DP != q_LP: []
+L=5 (203 feasible classes): violations of s_min <= #non-dominated primes: 0
+  (#non-dominated exceptional primes, s_min): {(0, 0): 193, (1, 0): 6, (1, 1): 3, (3, 0): 1}
+  (#active exceptional primes, s_min): {(0, 0): 192, (1, 0): 7, (1, 1): 3, (3, 0): 1}
+  (s_min, eps=q_DP-ceil(q_LP)): {(0, 0): 200, (1, 0): 3}
+  s_min=0 classes with q_DP != q_LP: []
+L=6 (689 feasible classes): violations of s_min <= #non-dominated primes: 0
+  (#non-dominated exceptional primes, s_min): {(0, 0): 456, (1, 0): 38, (1, 1): 152, (2, 0): 7, (2, 1): 2, (2, 2): 11, (3, 0): 7, (3, 1): 9, (3, 2): 4, (4, 0): 2, (5, 0): 1}
+  (#active exceptional primes, s_min): {(0, 0): 456, (1, 0): 38, (1, 1): 151, (2, 0): 6, (2, 1): 3, (2, 2): 10, (3, 0): 7, (3, 1): 9, (3, 2): 5, (4, 0): 3, (5, 0): 1}
+  (s_min, eps=q_DP-ceil(q_LP)): {(0, 0): 511, (1, 0): 159, (1, 1): 4, (2, 0): 11, (2, 1): 3, (2, 2): 1}
+  s_min=0 classes with q_DP != q_LP: []
+L=7 (2336 feasible classes): violations of s_min <= #non-dominated primes: 0
+  (#non-dominated exceptional primes, s_min): {(0, 0): 2316, (1, 0): 19, (3, 0): 1}
+  (#active exceptional primes, s_min): {(0, 0): 2311, (1, 0): 24, (3, 0): 1}
+  (s_min, eps=q_DP-ceil(q_LP)): {(0, 0): 2336}
+  s_min=0 classes with q_DP != q_LP: [('3377937', '35/2', 18)]

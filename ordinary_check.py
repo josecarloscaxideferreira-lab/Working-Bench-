@@ -18,7 +18,7 @@ def sim_vec(d):
     for i in range(L):
         killed|=(x==d[i]%P)      # selected ending intercepted -> inadmissible
         for e in D:
-            if e!=d[i]: ev[(i,e)]=(x==(e%P))
+            if e!=d[i]: ev[(i,e)]=(x==e)
         x=((x-d[i])*inv10)%P
     return killed,ev
 
@@ -36,9 +36,10 @@ for d in product(D,repeat=L):
     ordm,_=generate_masks(d)
     killed,ev=sim_vec(d)
     sim={}
-    keys=list(ev); H=np.array([ev[k] for k in keys])
-    for j in np.nonzero(H.any(axis=0)&~killed)[0]:
-        sim[int(P[j])]=frozenset(k for t,k in enumerate(keys) if H[t,j])
+    for j,p in enumerate(P):
+        if killed[j]: continue
+        m=frozenset(k for k,v in ev.items() if v[j])
+        if m: sim[int(p)]=m
     gen={p:m for p,m in ordm.items() if p<PMAX}
     assert sim==gen,(d,set(sim)^set(gen))
     nA+=1

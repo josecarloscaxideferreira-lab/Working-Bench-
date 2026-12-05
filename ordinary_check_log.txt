@@ -1,0 +1,2 @@
+PASS completeness (all primes 7<=p<300000, p∤R) on 4096 words
+PASS soundness: 108290 generated (word,prime) masks reproduced by simulation; largest prime 4999961
